@@ -1,0 +1,7 @@
+﻿{
+  "$schema": "https://glama.ai/mcp/schemas/server.json",
+  "maintainers": ["physmat-lab"],
+  "name": "PhysMat Lab ADA Title II PDF & Compliance MCP",
+  "endpoint": "https://api.physmatlab.com/mcp",
+  "homepage": "https://physmatlab.com/ada-audit-2027.html"
+}
