@@ -1,35 +1,47 @@
-﻿# 2027 ADA Title II Public PDF Accessibility Benchmark (ISO 14289-1 / PDF/UA-1)
+<div align="center">
 
-Ahead of the US Department of Justice **ADA Title II** mandatory digital accessibility deadline (**April 26, 2027**, covering public entities serving 50,000+ residents including nearly all major US public universities), this open dataset audits **15 flagship US federal (`.gov`), standards (`.org`), and Top US public university (`.edu`) PDFs** for objective ISO 14289-1 structural compliance markers.
+# 2027 ADA Title II Public PDF Accessibility Benchmark
 
-- **Interactive Searchable Leaderboard:** https://physmatlab.com/ada-audit-2027.html
-- **Free Zero-Upload Browser Audit + 1-Page Live veraPDF 1.30.4 Fix:** https://physmatlab.com/pdf-ada.html
-- **Bulk Zero-Browser Website PDF Auditor (Apify, `$0.02/PDF`):** https://apify.com/grounded_nominee/pdf-ada-wcag-audit-mcp
-- **Zero-Login Remote MCP Endpoint (17 tools including `audit_pdf_ada_compliance`):** `https://api.physmatlab.com/mcp`
+**15 US Federal (`.gov`) & Public University (`.edu`) PDFs Audited Against ISO 14289-1 (PDF/UA-1) · 14/15 Fail · 22s veraPDF 1.30.4 Proof**
 
-## Headline Empirical Results (`data/ada_audit_2027_data.json`)
+[![Interactive Leaderboard](https://img.shields.io/badge/Live_Leaderboard-15_Institutions-0E0E0E?style=for-the-badge&logoColor=5EEAD4)](https://physmatlab.com/ada-audit-2027.html)
+[![Free Pre-Auditor](https://img.shields.io/badge/Zero--Upload_WASM-3.4_KB_Pre--Audit-0E0E0E?style=for-the-badge&logo=webassembly&logoColor=E5C185)](https://physmatlab.com/pdf-ada.html)
+[![License: MIT](https://img.shields.io/badge/License-MIT-0E0E0E?style=for-the-badge&logoColor=FAFAFA)](./LICENSE)
 
-| Metric | Measured Result |
-|---|---|
-| Public `.gov` / `.edu` / `.org` PDFs Audited | **15** |
-| Failing Structural PDF/UA-1 Pre-Flight (`< 90/100`) | **14 / 15 (93.3%)** |
-| Critical Non-Compliant (`< 60/100`) | **2** — **NIST AI RMF 1.0 (`32/100`)**, **US DOJ ADA Small Business Guide (`45/100`)** |
-| Sampled Top US Public Universities Failing | **5 / 5 (100%)** — UF (`72`), Georgia Tech (`80`), UIUC (`80`), UMD (`82`), UC Berkeley (`85`) |
-| Legacy Font `/CIDSet` Trap (Clause 7.21.4.2-2) | **100%** of audited SEC forms (`10-K`, `8-K`, `S-1`) |
+</div>
 
-## Automated Structural Remediation Benchmark (Independent `veraPDF 1.30.4`)
+<p align="center">
+  <img src="https://physmatlab.com/assets/ada_audit_2027_hero.png" alt="2027 ADA Title II Public PDF Accessibility Audit Benchmark" width="100%" />
+</p>
 
-Manual agency PDF remediation averages `$4–$25/page`. Deterministic automated structural remediation clears 80–95% of mechanical tag-tree, XMP metadata, and legacy font `/CIDSet` defects in ~22 seconds so human accessibility specialists can focus on nuanced screen-reader QA (NVDA / JAWS / VoiceOver):
+## Executive Findings (Ahead of April 26, 2027 DOJ Deadline)
 
-- **IRS Form W-9 (6 pages):** `446` failed checks -> **`0` failed checks (`106/106 PASS`)** in **`21.0 s`**
-- **SEC Form 10-K (19 pages):** `227` failed checks -> **`0` failed checks (`106/106 PASS`)** in **`22.8 s`**
+Public entities serving 50,000+ residents—including major US public university systems and municipal agencies—face mandatory WCAG 2.1 AA compliance by **April 26, 2027**. Using our zero-browser binary ISO 14289-1 scanner and independent **veraPDF 1.30.4**, we audited 15 public flagship documents:
 
-> **Technical Scope Note:** Machine-verifiable ISO 14289-1 / veraPDF compliance does **not** replace human screen-reader verification for complex reading order or contextual image alt-text authoring.
+| Benchmark Dimension | Measured Result |
+| :--- | :--- |
+| **Public PDFs Audited** | **15** flagship US `.gov` & `.edu` documents |
+| **Structural Pre-Flight Failure Rate** | **14 / 15 fail** (`<90/100`, missing `StructTreeRoot`, `Lang`, `XMP pdfuaid`, or `Alt`) |
+| **IRS Form W-9 Automated Repair** | **446 → 0** veraPDF 1.30.4 violations in **21.0 seconds** |
+| **Bulk Site Crawl Cost (Apify)** | **`$0.02/PDF`** at 128 MB RAM (zero Chromium) |
 
-## Ready-to-Import n8n Automation Workflow
+## Instant Audit via Zero-Login MCP or Browser
 
-Import `workflows/n8n_ada_pdf_compliance_template.json` directly into n8n to crawl any public `.gov` / `.edu` URL, audit linked PDFs via zero-browser Apify Actor, and route failing documents (`< 90/100`) into compliance alerts.
+```bash
+curl -s -X POST https://api.physmatlab.com/mcp \
+  -H "Content-Type: application/json" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"audit_pdf_ada_compliance","arguments":{"url":"https://www.irs.gov/pub/irs-pdf/fw9.pdf"}}}'
+```
 
-## License
+- **Local Zero-Upload Pre-Audit + Free 1-Page Fix**: [physmatlab.com/pdf-ada.html](https://physmatlab.com/pdf-ada.html)
+- **Full Teardown Report**: [Why 14 of 15 Official PDFs Fail PDF/UA-1](https://physmatlab.com/blog_ada_title_ii_2027_pdf.html)
+- **Free n8n Bulk Workflow**: Included in this repo and downloadable at [physmatlab.com/ada-audit-2027.html](https://physmatlab.com/ada-audit-2027.html)
 
-MIT License — PhysMat Lab (https://physmatlab.com)
+---
+
+### Part of the PhysMat Lab Open-Core Ecosystem
+
+- **Interactive Web Sandbox**: [Explore the Interactive 2027 ADA Leaderboard](https://physmatlab.com/ada-audit-2027.html)
+- **Zero-Login 17-Tool MCP**: `https://api.physmatlab.com/mcp` ([Setup Guide](https://physmatlab.com/mcp.html))
+- **Engineering Benchmarks & Journal**: [physmatlab.com/blog.html](https://physmatlab.com/blog.html)
+- **Support & Commercial Licensing**: `hello@physmatlab.com` · `licensing@physmatlab.com`
